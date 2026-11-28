@@ -1,0 +1,56 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node .github/seo.mjs",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/finnovative/index.html",
+      "destination": "/finnovative/",
+      "permanent": true
+    },
+    {
+      "source": "/finnovative/fpa-demo/index.html",
+      "destination": "/finnovative/fpa-demo/",
+      "permanent": true
+    },
+    {
+      "source": "/finnovative/playground/index.html",
+      "destination": "/finnovative/playground/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/index.html",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/products/index.html",
+      "destination": "/products/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/finnovative/playground/Finnovative_Agent_Playground_Standalone.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ]
+}

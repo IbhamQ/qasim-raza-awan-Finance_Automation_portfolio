@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qasimawan-finnovative-automations.vercel.app/sitemap.xml
