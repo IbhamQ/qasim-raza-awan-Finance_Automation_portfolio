@@ -177,6 +177,7 @@ function createSharedBudget({token=process.env.BLOB_READ_WRITE_TOKEN,getImpl=get
  // Vercel resolves a fresh project-scoped OIDC credential per operation.
  // Explicit fixture/off-platform credentials retain the static-token path.
  const storageAuth=process.env.VERCEL&&token?.startsWith('vercel_blob_rw_')?{storeId:token.split('_')[3]}:{token};
+ const read=async(metadata)=>{const options={access:'private',...storageAuth,abortSignal:AbortSignal.timeout(5000)};let row;try{row=await getImpl(recordPath,{...options,useCache:false});}catch(error){if(!/Failed to fetch blob: 403\b/.test(String(error?.message)))throw error;row=await getImpl(recordPath,options);}if(!row||row.statusCode!==200||row.blob?.etag?.replaceAll('\"','')!==metadata.etag?.replaceAll('\"',''))throw Error('Shared budget changed during read');return row;};
  const reserve=async({sessionId,addressKey})=>{
   if(!token)throw Error('Shared budget unavailable');
   for(let attempt=0;attempt<4;attempt++){
@@ -185,7 +186,7 @@ function createSharedBudget({token=process.env.BLOB_READ_WRITE_TOKEN,getImpl=get
     // Missing private objects may deny direct reads; metadata is authoritative
     // for existence and supplies the ETag accepted by conditional writes.
     let metadata;try{metadata=await headImpl(recordPath,{...storageAuth,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name!=='BlobNotFoundError')throw error;}
-    const row=metadata?await getImpl(recordPath,{access:'private',useCache:false,...storageAuth,abortSignal:AbortSignal.timeout(5000)}):null;
+    const row=metadata?await read(metadata):null;
     if(metadata&&!row)throw Error('Shared budget changed during read');
     if(row&&row.statusCode!==200)throw Error('Shared budget read failed');
     let value=row?await new Response(row.stream).json():{schema:1,month,day,hour,monthUsed:0,dayUsed:0,hourUsed:0,sessions:{},addresses:{}};
@@ -210,7 +211,7 @@ function createSharedBudget({token=process.env.BLOB_READ_WRITE_TOKEN,getImpl=get
   }
   throw Error('Shared budget unavailable');
  };
- const check=async()=>{if(!token)return false;try{await headImpl(recordPath,{...storageAuth,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name==='BlobNotFoundError')return true;throw error;}const row=await getImpl(recordPath,{access:'private',useCache:false,...storageAuth,abortSignal:AbortSignal.timeout(5000)});if(!row||row.statusCode!==200)throw Error('Shared budget unavailable');const value=await new Response(row.stream).json();return value.schema===1&&['monthUsed','dayUsed','hourUsed'].every(k=>Number.isSafeInteger(value[k])&&value[k]>=0);};
+ const check=async()=>{if(!token)return false;let metadata;try{metadata=await headImpl(recordPath,{...storageAuth,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name==='BlobNotFoundError')return true;throw error;}const row=await read(metadata);const value=await new Response(row.stream).json();return value.schema===1&&['monthUsed','dayUsed','hourUsed'].every(k=>Number.isSafeInteger(value[k])&&value[k]>=0);};
  return {enabled:!!token,reserve,check};
 }
 function createHandler({groqKey=process.env.GROQ_API_KEY,sessionSecret=process.env.DEMO_SESSION_SECRET||groqKey,fetchImpl=fetch,sessionStore=new Map(),ipStore=new Map(),now=()=>Date.now(),sharedBudget=createSharedBudget()}={}){
