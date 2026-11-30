@@ -2,5 +2,6 @@
   "package": "pdfjs-dist",
   "version": "6.2.108",
   "integrity": "sha512-YxFb+SQcodN2rnX9Tn3dHYlqfb7NjlzzfONPpJd+AKoKtUjEdevTfbC07d5TcczzOK6261auRkP/M8OBHs9vFQ==",
-  "source": "https://registry.npmjs.org/pdfjs-dist/6.2.108"
+  "source": "https://registry.npmjs.org/pdfjs-dist/6.2.108",
+  "build": "legacy (compatible browser API support)"
 }
