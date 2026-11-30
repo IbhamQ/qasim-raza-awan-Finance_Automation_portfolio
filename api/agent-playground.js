@@ -169,7 +169,7 @@ function readSession(req,secret){
  if(token){try{const [payload,sig,...extra]=token.split('.'),expected=signature(payload,secret);if(!extra.length&&sig?.length===expected.length&&timingSafeEqual(Buffer.from(sig),Buffer.from(expected))){const value=JSON.parse(Buffer.from(payload,'base64url').toString());if(typeof value.id==='string'&&/^[a-f0-9-]{36}$/.test(value.id)&&Number.isInteger(value.used)&&value.used>=0&&value.used<=LIVE_LIMIT)return value;}}catch{}}
  return {id:randomUUID(),used:0};
 }
-function createHandler({groqKey=process.env.GROQ_API_KEY,sessionSecret=process.env.DEMO_SESSION_SECRET||groqKey,fetchImpl=fetch,sessionStore=new Map()}={}){
+function createHandler({groqKey=process.env.GROQ_API_KEY,sessionSecret=process.env.DEMO_SESSION_SECRET||groqKey,fetchImpl=fetch,sessionStore=new Map(),ipStore=new Map(),now=()=>Date.now()}={}){
  return async function handler(req,res){
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
   const secret=sessionSecret?createHmac('sha256',sessionSecret).update('finnovative-demo-budget-v2').digest():null;
@@ -179,10 +179,18 @@ function createHandler({groqKey=process.env.GROQ_API_KEY,sessionSecret=process.e
   const setCookie=()=>{if(!secret)return;session.used=current();const payload=Buffer.from(JSON.stringify(session)).toString('base64url');const secure=req.headers['x-forwarded-proto']==='https'||process.env.VERCEL?' Secure;':'';res.setHeader('Set-Cookie',`${COOKIE}=${payload}.${signature(payload,secret)}; Path=/api; HttpOnly; SameSite=Lax;${secure}`);};
   if(req.method==='GET'){setCookie();return res.status(200).json({liveEnabled:!!groqKey,provider:'groq',model:GROQ_MODEL,fallbackModel:GROQ_FALLBACK_MODEL,maxTokens:MAX_AI_TOKENS,maxCharacters:299,...budget(),whatsappConnected:false,synthetic:true});}
   if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return res.status(405).json({error:'Method not allowed'});}
-  try{if(!req.headers.origin||new URL(req.headers.origin).host!==req.headers.host)return res.status(403).json({error:'Origin not allowed'});}catch{return res.status(403).json({error:'Origin not allowed'});}
+  try{if(!req.headers.origin||new URL(req.headers.origin).origin!==`https://${req.headers.host}`)return res.status(403).json({error:'Origin not allowed'});}catch{return res.status(403).json({error:'Origin not allowed'});}
   if(Number(req.headers['content-length']||0)>35000||JSON.stringify(req.body||{}).length>35000)return res.status(413).json({error:'Request too large'});
-  const reserve=()=>{const used=current();if(used>=LIVE_LIMIT)return false;session.used=used+1;sessionStore.set(session.id,{used:session.used,at:Date.now()});if(sessionStore.size>10000)sessionStore.delete(sessionStore.keys().next().value);return true;};
+  // An additional per-address budget survives cookie clearing on this instance.
+  // This is intentionally not advertised as a distributed billing guarantee.
+  const at=now();for(const [key,row] of ipStore)if(row.until<=at)ipStore.delete(key);
+  const address=String(req.headers['x-real-ip']||'unknown');
+  const addressKey=secret?createHmac('sha256',secret).update(address).digest('hex'):'unknown';
+  const windowKey='instance:'+Math.floor(at/3600000);
+  const reserve=()=>{const used=current();const ip=ipStore.get(addressKey)||{used:0,until:at+3600000};const global=ipStore.get(windowKey)||{used:0,until:(Math.floor(at/3600000)+1)*3600000};if(ip.used>=LIVE_LIMIT||global.used>=120||ipStore.size>=10000)return false;
+if(used>=LIVE_LIMIT)return false;ipStore.set(addressKey,{used:ip.used+1,until:ip.until});ipStore.set(windowKey,{used:global.used+1,until:global.until});session.used=used+1;sessionStore.set(session.id,{used:session.used,at:Date.now()});if(sessionStore.size>10000)sessionStore.delete(sessionStore.keys().next().value);return true;};
   const result=await respond(req.body,{groqKey,fetchImpl,reserve});setCookie();return res.status(result.status).json({...result.body,...budget()});
  };
 }
+export {createHandler,respond,checkMessage};
 export default createHandler();
