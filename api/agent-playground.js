@@ -207,7 +207,8 @@ function createSharedBudget({token=process.env.BLOB_READ_WRITE_TOKEN,getImpl=get
   }
   throw Error('Shared budget unavailable');
  };
- return {enabled:!!token,reserve};
+ const check=async()=>{if(!token)return false;try{await headImpl(recordPath,{token,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name==='BlobNotFoundError')return true;throw error;}const row=await getImpl(recordPath,{access:'private',useCache:false,token,abortSignal:AbortSignal.timeout(5000)});if(!row||row.statusCode!==200)throw Error('Shared budget unavailable');const value=await new Response(row.stream).json();return value.schema===1&&['monthUsed','dayUsed','hourUsed'].every(k=>Number.isSafeInteger(value[k])&&value[k]>=0);};
+ return {enabled:!!token,reserve,check};
 }
 function createHandler({groqKey=process.env.GROQ_API_KEY,sessionSecret=process.env.DEMO_SESSION_SECRET||groqKey,fetchImpl=fetch,sessionStore=new Map(),ipStore=new Map(),now=()=>Date.now(),sharedBudget=createSharedBudget()}={}){
  return async function handler(req,res){
@@ -217,7 +218,7 @@ function createHandler({groqKey=process.env.GROQ_API_KEY,sessionSecret=process.e
   const current=()=>Math.max(session.used,sessionStore.get(session.id)?.used||0);
   const budget=()=>({liveUsed:current(),liveRemaining:Math.max(0,LIVE_LIMIT-current()),liveLimit:LIVE_LIMIT});
   const setCookie=()=>{if(!secret)return;session.used=current();const payload=Buffer.from(JSON.stringify(session)).toString('base64url');const secure=req.headers['x-forwarded-proto']==='https'||process.env.VERCEL?' Secure;':'';res.setHeader('Set-Cookie',`${COOKIE}=${payload}.${signature(payload,secret)}; Path=/api; HttpOnly; SameSite=Lax;${secure}`);};
-  if(req.method==='GET'){setCookie();return res.status(200).json({liveEnabled:!!groqKey&&sharedBudget.enabled,sharedBudget:!!sharedBudget.enabled,provider:'groq',model:GROQ_MODEL,fallbackModel:GROQ_FALLBACK_MODEL,maxTokens:MAX_AI_TOKENS,maxCharacters:299,...budget(),whatsappConnected:false,synthetic:true});}
+  if(req.method==='GET'){let quotaReady=false;try{quotaReady=sharedBudget.check?await sharedBudget.check():!!sharedBudget.enabled;}catch{}setCookie();return res.status(200).json({liveEnabled:!!groqKey&&quotaReady,sharedBudget:!!sharedBudget.enabled,quotaReady,provider:'groq',model:GROQ_MODEL,fallbackModel:GROQ_FALLBACK_MODEL,maxTokens:MAX_AI_TOKENS,maxCharacters:299,...budget(),whatsappConnected:false,synthetic:true});}
   if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return res.status(405).json({error:'Method not allowed'});}
   try{if(!req.headers.origin||new URL(req.headers.origin).origin!==`https://${req.headers.host}`)return res.status(403).json({error:'Origin not allowed'});}catch{return res.status(403).json({error:'Origin not allowed'});}
   if(Number(req.headers['content-length']||0)>35000||JSON.stringify(req.body||{}).length>35000)return res.status(413).json({error:'Request too large'});
