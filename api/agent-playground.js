@@ -174,6 +174,9 @@ function readSession(req,secret){
 // One private, conditionally written record is shared across workers and regions.
 // Only HMAC identifiers and counts are stored; never messages, raw IPs or API keys.
 function createSharedBudget({token=process.env.BLOB_READ_WRITE_TOKEN,getImpl=getBlob,putImpl=putBlob,headImpl=headBlob,now=()=>Date.now(),recordPath='portfolio/ai-budget-v1.json',limits={hour:40,day:80,month:800,session:8,address:8}}={}){
+ // Vercel resolves a fresh project-scoped OIDC credential per operation.
+ // Explicit fixture/off-platform credentials retain the static-token path.
+ const storageAuth=process.env.VERCEL&&token?.startsWith('vercel_blob_rw_')?{storeId:token.split('_')[3]}:{token};
  const reserve=async({sessionId,addressKey})=>{
   if(!token)throw Error('Shared budget unavailable');
   for(let attempt=0;attempt<4;attempt++){
@@ -181,8 +184,8 @@ function createSharedBudget({token=process.env.BLOB_READ_WRITE_TOKEN,getImpl=get
    try{
     // Missing private objects may deny direct reads; metadata is authoritative
     // for existence and supplies the ETag accepted by conditional writes.
-    let metadata;try{metadata=await headImpl(recordPath,{token,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name!=='BlobNotFoundError')throw error;}
-    const row=metadata?await getImpl(recordPath,{access:'private',useCache:false,token,abortSignal:AbortSignal.timeout(5000)}):null;
+    let metadata;try{metadata=await headImpl(recordPath,{...storageAuth,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name!=='BlobNotFoundError')throw error;}
+    const row=metadata?await getImpl(recordPath,{access:'private',useCache:false,...storageAuth,abortSignal:AbortSignal.timeout(5000)}):null;
     if(metadata&&!row)throw Error('Shared budget changed during read');
     if(row&&row.statusCode!==200)throw Error('Shared budget read failed');
     let value=row?await new Response(row.stream).json():{schema:1,month,day,hour,monthUsed:0,dayUsed:0,hourUsed:0,sessions:{},addresses:{}};
@@ -201,13 +204,13 @@ function createSharedBudget({token=process.env.BLOB_READ_WRITE_TOKEN,getImpl=get
     if(reason)return {allowed:false,reason,retryAfter:Math.max(1,Math.ceil((until-at)/1000)),used:session.used};
     if(Object.keys(value.sessions).length>=2000&&!value.sessions[sessionId])throw Error('Budget register full');
     const next={...value,monthUsed:value.monthUsed+1,dayUsed:value.dayUsed+1,hourUsed:value.hourUsed+1,sessions:{...value.sessions,[sessionId]:{...session,used:session.used+1}},addresses:{...value.addresses,[addressKey]:{used:address.used+1,hour}}};
-    await putImpl(recordPath,JSON.stringify(next),{access:'private',token,addRandomSuffix:false,allowOverwrite:!!row,contentType:'application/json',cacheControlMaxAge:60,abortSignal:AbortSignal.timeout(5000),...(row?{ifMatch:metadata.etag}:{})});
+    await putImpl(recordPath,JSON.stringify(next),{access:'private',...storageAuth,addRandomSuffix:false,allowOverwrite:!!row,contentType:'application/json',cacheControlMaxAge:60,abortSignal:AbortSignal.timeout(5000),...(row?{ifMatch:metadata.etag}:{})});
     return {allowed:true,used:session.used+1};
    }catch(error){if(attempt<3&&['BlobPreconditionFailedError','BlobAlreadyExistsError'].includes(error?.constructor?.name))continue;throw Error('Shared budget unavailable');}
   }
   throw Error('Shared budget unavailable');
  };
- const check=async()=>{if(!token)return false;try{await headImpl(recordPath,{token,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name==='BlobNotFoundError')return true;throw error;}const row=await getImpl(recordPath,{access:'private',useCache:false,token,abortSignal:AbortSignal.timeout(5000)});if(!row||row.statusCode!==200)throw Error('Shared budget unavailable');const value=await new Response(row.stream).json();return value.schema===1&&['monthUsed','dayUsed','hourUsed'].every(k=>Number.isSafeInteger(value[k])&&value[k]>=0);};
+ const check=async()=>{if(!token)return false;try{await headImpl(recordPath,{...storageAuth,abortSignal:AbortSignal.timeout(5000)});}catch(error){if(error?.constructor?.name==='BlobNotFoundError')return true;throw error;}const row=await getImpl(recordPath,{access:'private',useCache:false,...storageAuth,abortSignal:AbortSignal.timeout(5000)});if(!row||row.statusCode!==200)throw Error('Shared budget unavailable');const value=await new Response(row.stream).json();return value.schema===1&&['monthUsed','dayUsed','hourUsed'].every(k=>Number.isSafeInteger(value[k])&&value[k]>=0);};
  return {enabled:!!token,reserve,check};
 }
 function createHandler({groqKey=process.env.GROQ_API_KEY,sessionSecret=process.env.DEMO_SESSION_SECRET||groqKey,fetchImpl=fetch,sessionStore=new Map(),ipStore=new Map(),now=()=>Date.now(),sharedBudget=createSharedBudget()}={}){
