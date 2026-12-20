@@ -1,0 +1,410 @@
+[
+  {
+    "code": "BW-P01",
+    "title": "Multi-bank statement transformation",
+    "case": "depot-statements",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "BW-P02",
+    "title": "Control-account reconciliation engine",
+    "case": "control-reconciliation",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "BW-P03",
+    "title": "Journal-entry automation",
+    "case": "bw-p03",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P04",
+    "title": "Automated journal reversal preparation",
+    "case": "bw-p04",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P05",
+    "title": "Cashbook preparation automation",
+    "case": "bw-p05",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P06",
+    "title": "Depot discrepancy dashboard",
+    "case": "bw-p06",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P07",
+    "title": "High-risk depot identification",
+    "case": "bw-p07",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P08",
+    "title": "Automated financial variance reporting",
+    "case": "bw-p08",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P09",
+    "title": "Receivables dashboard",
+    "case": "bw-p09",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P10",
+    "title": "Barclaycard transaction identification",
+    "case": "barclaycard",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "BW-P11",
+    "title": "Bank-charge reduction analysis",
+    "case": "bw-p11",
+    "status": "Employment project"
+  },
+  {
+    "code": "BW-P12",
+    "title": "Cashbook-to-sales control reporting",
+    "case": "bw-p12",
+    "status": "Employment project"
+  },
+  {
+    "code": "FA-P01",
+    "title": "Restaurant365 to Humi payroll processor",
+    "case": "payroll",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P02",
+    "title": "Retirement planning financial model",
+    "case": "retirement",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P03",
+    "title": "P&L budget-versus-actual reporting",
+    "case": "profit-loss",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P04",
+    "title": "Executive agenda automation",
+    "case": "executive-agenda",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P05",
+    "title": "Wealth transfer tracker",
+    "case": "wealth-transfer",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P06",
+    "title": "Contact-cleaning automation",
+    "case": "data-cleaning",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P07",
+    "title": "Google Sheets purchase-order system",
+    "case": "fa-p07",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P08",
+    "title": "Mobile purchase-order solution",
+    "case": "purchase-orders",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P09",
+    "title": "GSA vendor pricing proposal",
+    "case": "gsa-pricing",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P10",
+    "title": "CRM implementation",
+    "case": "fa-p10",
+    "status": "Managed specialist delivery"
+  },
+  {
+    "code": "FA-P11",
+    "title": "Looker Studio reporting",
+    "case": "crm-reporting",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P12",
+    "title": "Commission calculator",
+    "case": "commissions",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P13",
+    "title": "Tenant complaint tracker",
+    "case": "tenant-tracker",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "FA-P14",
+    "title": "Property management dashboard",
+    "case": "fa-p14",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P15",
+    "title": "Statistical dashboards",
+    "case": "fa-p15",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P16",
+    "title": "Roth calculator",
+    "case": "fa-p16",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P17",
+    "title": "Skills matrix",
+    "case": "fa-p17",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P18",
+    "title": "Antigua payroll solution",
+    "case": "fa-p18",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P19",
+    "title": "DOCX ledger import",
+    "case": "fa-p19",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P20",
+    "title": "Ordering workflow",
+    "case": "fa-p20",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P21",
+    "title": "BPM Traverse ERP work",
+    "case": "fa-p21",
+    "status": "ERP workflow experience"
+  },
+  {
+    "code": "FA-P22",
+    "title": "Automated reconciliation tools",
+    "case": "fa-p22",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P23",
+    "title": "Financial planning models",
+    "case": "fa-p23",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "FA-P24",
+    "title": "Custom CRM solutions",
+    "case": "fa-p24",
+    "status": "Client/project experience"
+  },
+  {
+    "code": "SW-P01",
+    "title": "Supplier invoice reconciliation",
+    "case": "supplier-reconciliation",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "SW-P02",
+    "title": "Multi-source reconciliation pipeline",
+    "case": "sw-p02",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P03",
+    "title": "Redash API data extraction",
+    "case": "sw-p03",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P04",
+    "title": "Redash-to-Google-Sheets integration",
+    "case": "sw-p04",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P05",
+    "title": "OAuth-based integration workflow",
+    "case": "sw-p05",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P06",
+    "title": "Zoho Analytics financial data workflow",
+    "case": "sw-p06",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P07",
+    "title": "Missing supplier invoice detection",
+    "case": "missing",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "SW-P08",
+    "title": "Weekly missing-invoice email reporting",
+    "case": "sw-p08",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P09",
+    "title": "Handling-fee compliance checker",
+    "case": "sw-p09",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P10",
+    "title": "Automated discrepancy notifications",
+    "case": "sw-p10",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P11",
+    "title": "Rule-based variance attribution engine",
+    "case": "sw-p11",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P12",
+    "title": "Reusable Redash reconciliation models",
+    "case": "sw-p12",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P13",
+    "title": "GRNI reconciliation workflow",
+    "case": "sw-p13",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P14",
+    "title": "SRNI Reconciliation Web App",
+    "case": "srni-reconciliation",
+    "status": "Internal application / portfolio demonstration"
+  },
+  {
+    "code": "SW-P15",
+    "title": "Marketplace supplier reconciliation",
+    "case": "sw-p15",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P16",
+    "title": "Leased-supplier reconciliation",
+    "case": "sw-p16",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P17",
+    "title": "Supplier credit-note opportunity identification",
+    "case": "sw-p17",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P18",
+    "title": "Saudi market pricing and competitor benchmarking",
+    "case": "sw-p18",
+    "status": "Employment project"
+  },
+  {
+    "code": "SW-P19",
+    "title": "Automated AR Closing & Payment Gateway Intelligence",
+    "case": "ar-closing",
+    "status": "Sole designer and developer"
+  },
+  {
+    "code": "TP-01",
+    "title": "Meridian Revenue & Margin Intelligence",
+    "case": "meridian",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "TP-02",
+    "title": "Data Operations & Reconciliation Intelligence",
+    "case": "quality",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "TP-03",
+    "title": "Connected AI Agent Playground",
+    "case": "agents",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "TP-04",
+    "title": "Finance SQL Copilot",
+    "case": "finance-sql-copilot",
+    "status": "Technical prototype"
+  },
+  {
+    "code": "TP-05",
+    "title": "FP&A Intelligence Showcase",
+    "case": "fpa",
+    "status": "Existing detailed case"
+  },
+  {
+    "code": "TP-06",
+    "title": "Finance automation agent demonstrations",
+    "case": "finance-agent-demos",
+    "status": "Interactive demonstration"
+  },
+  {
+    "code": "TP-07",
+    "title": "Finnovative portfolio website",
+    "case": "finnovative-portfolio",
+    "status": "Published website"
+  },
+  {
+    "code": "TP-08",
+    "title": "Private literary publishing platform",
+    "case": "private-publishing",
+    "status": "Personal project"
+  },
+  {
+    "code": "TP-09",
+    "title": "AI Content Studio",
+    "case": "ai-content-studio",
+    "status": "Prototype / concept"
+  },
+  {
+    "code": "TP-10",
+    "title": "Finnovative TokenGuard",
+    "case": "tokenguard",
+    "status": "Technical project"
+  },
+  {
+    "code": "TP-11",
+    "title": "Finnovative lead-generation and outreach system",
+    "case": "lead-outreach",
+    "status": "Workflow prototype"
+  },
+  {
+    "code": "TP-12",
+    "title": "Property portal WhatsApp lead routing",
+    "case": "homefinder-routing",
+    "status": "Requirements / solution design"
+  },
+  {
+    "code": "TP-13",
+    "title": "Browser automation feasibility assessment",
+    "case": "appointment-feasibility",
+    "status": "Feasibility assessment"
+  }
+]

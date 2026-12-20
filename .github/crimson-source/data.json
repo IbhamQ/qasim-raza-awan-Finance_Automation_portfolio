@@ -1,0 +1,1244 @@
+[
+  {
+    "id": "supplier-reconciliation",
+    "cat": 1,
+    "title": "Vehicle accrual reconciliation",
+    "summary": "Reconcile about 16,000 supplier invoices across 2,000 vehicles and explain the ledger balance.",
+    "role": "SWAPP · Built personally",
+    "tools": "SQL · Python · Zoho Analytics · Accruals",
+    "body": [
+      "A GCC vehicle-leasing marketplace accrued supplier costs before billing. Ledger entries, monthly vehicle cost schedules and thousands of invoice PDFs did not align, leaving a month-end balance that was difficult to explain and act on.",
+      "Designed, built, tested and rolled out a reconciliation spanning approximately 2,000 vehicles, nine suppliers and 16,000 supplier invoices. The workflow combines Zoho Analytics ledger data, monthly cost sheets and Drive PDFs; standardizes vehicle identities; matches agreements and plates; and compares booked costs with invoiced days and rates. Verified history is retained, adjustment journals are traced to vehicles, and manual review fields survive refreshes.",
+      "Each remaining amount has a reason and an action. The system distinguishes timing differences from errors and keeps next-period journals visible against the current balance. Rounded scale figures describe the project; public examples use invented supplier and vehicle records."
+    ],
+    "pics": []
+  },
+  {
+    "id": "payroll",
+    "cat": 0,
+    "title": "Multi-rate payroll conversion",
+    "summary": "Convert Restaurant365 hours and job rates into a Humi payroll import in one click.",
+    "role": "Independent project · Built personally",
+    "tools": "Excel · VBA · Regular expressions · Dictionary matching · Payroll imports",
+    "body": [
+      "The source export listed hours across multiple employee and job-rate records, while Humi required those hours in a different, rate-specific column structure. Rebuilding the import manually meant repeatedly interpreting names, pay rates and overtime categories.",
+      "Built a one-click Excel/VBA converter. It normalizes employee names, parses rates embedded in the Humi template, and matches source pay rates within a $0.01 tolerance. The first and last template rates identify base regular and overtime pay; intermediate pairs identify additional jobs. Regular and overtime hours are routed to their corresponding destination columns across multi-line employee records.",
+      "The difficult part was preserving payroll meaning across incompatible layouts. A correct name match alone was insufficient: the same employee could have several pay categories, each requiring a different destination."
+    ],
+    "pics": [
+      "payroll"
+    ]
+  },
+  {
+    "id": "meridian",
+    "cat": 2,
+    "title": "Meridian revenue & margin",
+    "summary": "Explore pricing, discounts and channel profitability across 7,200 synthetic orders.",
+    "role": "Power BI · Synthetic data · AI-assisted build",
+    "tools": "Power BI · DAX · Pricing",
+    "body": [
+      "A six-page report follows 18 months of orders across 12 products. The margin bridge breaks down discounts, refunds and variable costs. The price sensitivity view lets you test how a change affects unit economics.",
+      "The quick example below holds revenue constant to isolate the cost movement."
+    ],
+    "pics": [
+      "executive",
+      "margin-bridge"
+    ]
+  },
+  {
+    "id": "barclaycard",
+    "cat": 1,
+    "title": "Card payment investigation",
+    "summary": "Identifying the customers behind card settlements helped save about £200,000 in fees in one month.",
+    "role": "Bestway · Payment analysis",
+    "tools": "Receivables · Payment analysis",
+    "body": [
+      "Ambiguous card-settlement records made it difficult to identify the customers generating card-processing charges. Without a dependable customer-level view, credit control could not target a lower-cost collection method.",
+      "Investigated the reconciliation data and established the connection between settlements and individual customers. This produced an identifiable group of card-paying customers, enabling the team to request payment by direct debit.",
+      "The investigation turned a reconciliation problem into a cost-reduction opportunity. Qasim supplied the payment attribution; the team acted on it through customer outreach. The one-month result is not presented as a recurring monthly or annual saving."
+    ],
+    "pics": []
+  },
+  {
+    "id": "fpa",
+    "cat": 3,
+    "title": "FP&A assistant",
+    "summary": "Ask why margin changed and inspect the SQL and records behind the answer.",
+    "role": "Interactive demo · Sample data",
+    "tools": "SQL · FP&A · Guided analysis",
+    "body": [
+      "Choose from six guided analyses using synthetic data. Trace a period comparison through revenue, freight and advertising costs, then review the control checks."
+    ],
+    "pics": []
+  },
+  {
+    "id": "purchase-orders",
+    "cat": 0,
+    "title": "Mobile purchase orders",
+    "summary": "Connect requests from field teams to photos, email handoff and a procurement register.",
+    "role": "Independent project · Managed freelancer delivery",
+    "tools": "Google Sheets · Apps Script · Mobile forms · Email workflow",
+    "body": [
+      "Field users needed to submit purchase orders from their phones, including supporting photographs and a vendor signature, without losing the request between the form and the procurement team.",
+      "Managed freelancer delivery of a Google Sheets and Apps Script workflow with farm, category, subcategory and vendor dropdowns, vendor signature capture and phone camera/gallery uploads. Completed requests and supporting images are emailed to procurement and retained in a backend tracker.",
+      "The workflow connects the point where a request is raised with the information procurement needs to act on it. Qasim managed the delivery; implementation was performed by a freelancer."
+    ],
+    "pics": []
+  },
+  {
+    "id": "control-reconciliation",
+    "cat": 1,
+    "title": "Control account matching",
+    "summary": "Cut a recurring reconciliation from two hours to two minutes. Try the savings calculator.",
+    "role": "Bestway · Built personally",
+    "tools": "Excel · Power Query",
+    "body": [
+      "Recurring control-account matching took approximately two hours.",
+      "Built repeatable Excel and Power Query data preparation and matching with visible exceptions.",
+      "The recurring reconciliation ran in approximately two minutes."
+    ],
+    "pics": []
+  },
+  {
+    "id": "quality",
+    "cat": 2,
+    "title": "Data quality & matching",
+    "summary": "Follow 122 sample keys through validation, matching and an exception review.",
+    "role": "Power BI · Synthetic data · AI-assisted build",
+    "tools": "Power BI · Python · Data quality",
+    "body": [
+      "Balanced totals can conceal duplicates, incomplete keys and mismatched records. This study normalises references and currencies before comparing sources.",
+      "Of 122 distinct keys, 106 matched and 16 needed review. The exception register links each difference to its rule and source records."
+    ],
+    "pics": [
+      "overview",
+      "exceptions"
+    ]
+  },
+  {
+    "id": "profit-loss",
+    "cat": 0,
+    "title": "Budget versus actuals",
+    "summary": "Trace changes in revenue and profitability from a management summary to cost details.",
+    "role": "Independent project · Built personally",
+    "tools": "Excel · Power Query · Power Pivot · Budget-versus-actual reporting",
+    "body": [
+      "Leadership needed to compare trading performance with budget without working through a detailed financial statement line by line.",
+      "Built an Excel reporting model using Power Query and Power Pivot, with actual, budget and variance measures. The dashboard combines sales, overheads, profit and margin indicators with monthly comparisons, cost-category analysis and year-to-date reporting.",
+      "A sales increase is not automatically a profitability improvement. Presenting revenue, cost movements and margins together helps reviewers distinguish growth from pressure on earnings."
+    ],
+    "pics": [
+      "profit-loss"
+    ]
+  },
+  {
+    "id": "agents",
+    "cat": 3,
+    "title": "Conversation lab",
+    "summary": "Explore web chat, voice and a simulated WhatsApp workflow in one playground.",
+    "role": "Interactive demo · Sample data",
+    "tools": "Voice · Web chat · WhatsApp simulation",
+    "body": [
+      "Use the same sample bookings, invoices and tickets across three interfaces. Follow the request into a business record. Voice features depend on browser support."
+    ],
+    "pics": []
+  },
+  {
+    "id": "retirement",
+    "cat": 0,
+    "title": "Retirement contribution model",
+    "summary": "Work backwards from a retirement target to the contributions required today.",
+    "role": "Independent project · Built personally",
+    "tools": "Excel · VBA · Financial modelling",
+    "body": [
+      "A savings forecast alone could not answer the client’s planning question: what contribution is needed to fund retirement income and still leave a desired estate, after tax and planned cash movements?",
+      "Built an Excel/VBA model linking current age, retirement age, life expectancy, opening assets, returns and tax assumptions to annual cash-flow projections. It incorporates lump-sum contributions and withdrawals, calculates required contributions, and compares best, likely and worst scenarios. Actual contributions feed dashboard and chart comparisons against the plan.",
+      "The model connects accumulation and retirement drawdown. Changing a goal or a future withdrawal needs to flow through the projection, rather than leave the user rebuilding a schedule."
+    ],
+    "pics": [
+      "retirement"
+    ]
+  },
+  {
+    "id": "depot-statements",
+    "cat": 1,
+    "title": "Bank statement automation",
+    "summary": "Split and prepare bank statements for posting and reconciliation across 100+ depots.",
+    "role": "Bestway · Built personally",
+    "tools": "Banking · Statement processing",
+    "body": [
+      "Multi-bank statements needed repeated splitting and preparation for depot accounting.",
+      "Automated bank-statement splitting and preparation, standardizing the recurring inputs for posting and reconciliation.",
+      "A repeatable statement workflow covering more than 100 depots."
+    ],
+    "pics": []
+  },
+  {
+    "id": "extract",
+    "cat": 3,
+    "title": "Invoice extraction",
+    "summary": "Check an invoice total and review captured fields before export.",
+    "role": "Interactive demo · Sample data",
+    "tools": "PDF · Invoice processing",
+    "body": [
+      "Select a text-based PDF and review the extracted fields and arithmetic. Use synthetic records for the demonstration."
+    ],
+    "pics": []
+  },
+  {
+    "id": "wealth-transfer",
+    "cat": 0,
+    "title": "Wire transfer tracker",
+    "summary": "Prioritise incoming transfers by business days outstanding, status and owner.",
+    "role": "Independent project · Built personally",
+    "tools": "Excel · Tracking · Dashboards",
+    "body": [
+      "An inbound transfer register needed to support follow-up, not merely record amounts. The team needed to identify pending items, the responsible advisor and the transfers approaching escalation thresholds.",
+      "Built a formula-driven Excel transfer log and dashboard with advisor, client, institution, account, reference and status fields. Business-day ageing uses an Alberta holiday calendar; conditional formatting highlights items beyond 20 and 30 business days. Lists and dropdowns standardize entry without requiring VBA.",
+      "Business-day ageing provides a more meaningful follow-up signal than elapsed calendar days. Linking that signal to ownership and status makes the register useful for daily operations."
+    ],
+    "pics": [
+      "wealth-transfer"
+    ]
+  },
+  {
+    "id": "data-cleaning",
+    "cat": 0,
+    "title": "Contact data cleanup",
+    "summary": "Standardise email fields and remove duplicate contacts from recurring CSV exports.",
+    "role": "Independent project · Built personally",
+    "tools": "Excel · VBA · CSV",
+    "body": [
+      "Contact files contained duplicate records and inconsistent email fields, creating repeated preparation work before downstream use.",
+      "Built a macro-enabled Excel cleaning workflow to standardize contact data, remove duplicate entries, clean email fields and generate reusable CSV outputs.",
+      "The value is in applying a consistent transformation each time a new file arrives, rather than fixing a single spreadsheet once."
+    ],
+    "pics": [
+      "data-cleaning"
+    ]
+  },
+  {
+    "id": "match",
+    "cat": 3,
+    "title": "Reconciliation workbench",
+    "summary": "Compare two sets of records and investigate missing references and duplicates.",
+    "role": "Interactive demo · Sample data",
+    "tools": "Matching · Finance controls",
+    "body": [
+      "Explore amount differences and one-sided entries in a sample ledger. Inspect the underlying rows to see which records need review."
+    ],
+    "pics": []
+  },
+  {
+    "id": "crm-reporting",
+    "cat": 0,
+    "title": "CRM reporting",
+    "summary": "Coordinate a client’s CRM implementation and Looker Studio reporting.",
+    "role": "Independent project · Managed freelancer delivery",
+    "tools": "CRM · Looker Studio · Project delivery",
+    "body": [
+      "Client CRM and reporting requirements needed coordinated implementation.",
+      "Managed freelancer delivery of CRM and Looker Studio work, overseeing requirements and the resulting deliverables."
+    ],
+    "pics": []
+  },
+  {
+    "id": "executive-agenda",
+    "cat": 0,
+    "title": "Executive agenda automation",
+    "summary": "Carry open decisions and unfinished tasks into the next weekly agenda.",
+    "role": "Independent project · Built personally",
+    "tools": "Excel · VBA · Workflow",
+    "body": [
+      "Weekly meeting preparation required carrying forward open topics and actions while rebuilding the same agenda structure. Discussion coverage and action completion were also difficult to review at a glance.",
+      "Built an Excel/VBA agenda with objectives, attendees, presenters, scheduled and actual discussion time, notes, action owners, due dates and status tracking. The Next Week Rollover control creates the next meeting sheet, carries unfinished work forward, resets discussion checkboxes and preserves the layout and progress charts.",
+      "The automation preserves continuity between meetings. It carries the work that still needs attention while resetting the controls used to track the new discussion."
+    ],
+    "pics": [
+      "executive-agenda"
+    ]
+  },
+  {
+    "id": "variance",
+    "cat": 3,
+    "title": "Variance review",
+    "summary": "Compare actuals to budget and trace material differences to individual records.",
+    "role": "Interactive demo · Sample data",
+    "tools": "Budget · Materiality",
+    "body": [
+      "Set a materiality threshold and use the resulting exceptions to focus your review. Inspect the source rows for a flagged variance."
+    ],
+    "pics": []
+  },
+  {
+    "id": "commissions",
+    "cat": 0,
+    "title": "Commission calculator",
+    "summary": "Give the client a repeatable process for calculating and reporting commissions.",
+    "role": "Independent project · Managed freelancer delivery",
+    "tools": "Commission calculations · Project delivery",
+    "body": [
+      "Commission calculations needed a repeatable tool.",
+      "Managed freelancer delivery of a commission-calculation and reporting tool."
+    ],
+    "pics": []
+  },
+  {
+    "id": "gsa-pricing",
+    "cat": 0,
+    "title": "GSA pricing proposal",
+    "summary": "Organise vendor pricing for a proposal with freelancer support.",
+    "role": "Independent project · Mixed delivery with freelancer support",
+    "tools": "Pricing analysis · Proposal preparation",
+    "body": [
+      "Vendor pricing needed to be organized into a usable proposal.",
+      "Delivered and managed the pricing/proposal work with freelancer support."
+    ],
+    "pics": []
+  },
+  {
+    "id": "missing",
+    "cat": 3,
+    "title": "Missing invoice check",
+    "summary": "Run a 36-record sample batch to identify which supplier invoices need follow-up.",
+    "role": "Interactive demo · Sample data",
+    "tools": "SQL · Python · Supplier controls",
+    "body": [
+      "The production workflow compares expected supplier invoices with received records and prepares follow-ups. This browser example demonstrates the matching step with synthetic IDs."
+    ],
+    "pics": []
+  },
+  {
+    "id": "tenant-tracker",
+    "cat": 0,
+    "title": "Tenant complaint tracker",
+    "summary": "Track cases across properties with automatic IDs, timestamps and status changes.",
+    "role": "Independent project · Project delivery",
+    "tools": "Spreadsheet workflow · Status tracking",
+    "body": [
+      "Complaints across multiple properties and tenants needed a common tracking system.",
+      "Delivered a tracker with status dropdowns, colour coding, automatic IDs and timestamps."
+    ],
+    "pics": []
+  },
+  {
+    "id": "ar-closing",
+    "cat": 1,
+    "title": "Automated AR Closing & Payment Gateway Intelligence",
+    "summary": "120,000+ rows handled, ~95% automatic matching; weekly AR closing reduced from a working day to minutes.",
+    "role": "SWAPP · Sole designer and developer",
+    "tools": "PostgreSQL · Google Apps Script · Zoho Books · OAuth · Payment gateways",
+    "tags": [
+      0,
+      1,
+      4,
+      3
+    ],
+    "body": [
+      "A high-volume AR closing process required matching payment gateway records, bank payouts and accounting entries, identifying duplicates and exceptions before accountant review.",
+      "Built an incremental API and OAuth ingestion pipeline, then a matching waterfall using payment, action, attempt and booking identifiers. The system handles multi-invoice allocation, refunds and credit notes, reconciles payouts, classifies exceptions, forecasts payouts and creates Zoho Books import templates for accountant review.",
+      "User-reported tested results: over 120,000 rows handled, roughly 95% automatic matching, more than 12,000 discrepancy/payment-status records analyzed, ~3% backtested payout forecast error, and weekly closing reduced from a working day to minutes. Initial development took about two weeks. The interactive portfolio demonstration below uses synthetic records only."
+    ],
+    "pics": [],
+    "code": "SW-P19"
+  },
+  {
+    "id": "srni-reconciliation",
+    "cat": 1,
+    "title": "SRNI Reconciliation Web App",
+    "summary": "Booking-level and supplier-level month-end reconciliation, credit-note and write-off tracking.",
+    "role": "SWAPP · Internal application / portfolio demonstration",
+    "tools": "SQL · Zoho Analytics · Redash · Reconciliation · Excel exports",
+    "tags": [
+      0,
+      1,
+      4,
+      3
+    ],
+    "body": [
+      "The SRNI month-end process needs a traceable explanation of outstanding amounts by supplier and booking, rather than a single unexplained ledger total.",
+      "The application is designed to combine supplier invoice lines with Zoho Analytics financial data, extract booking IDs from descriptions, attribute differences and track credit notes requested, pending requests and write-off approvals. Supplier and reporting-period views support month-end review and Excel export.",
+      "The public simulation demonstrates outstanding balance less approved write-offs and credit notes, remaining balance, and the pending-request queue. It uses synthetic values, not SWAPP transaction data. Production integration and access are not represented as public or independently verified."
+    ],
+    "pics": [],
+    "code": "SW-P14"
+  },
+  {
+    "id": "bw-p03",
+    "cat": 1,
+    "title": "Journal-entry automation",
+    "summary": "More than 2 hours to under 5 minutes.",
+    "role": "Bestway · Employment project",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Journal-entry automation. More than 2 hours to under 5 minutes.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P03"
+  },
+  {
+    "id": "bw-p04",
+    "cat": 1,
+    "title": "Automated journal reversal preparation",
+    "summary": "Included in journal automation savings.",
+    "role": "Bestway · Employment project",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Automated journal reversal preparation. Included in journal automation savings.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P04"
+  },
+  {
+    "id": "bw-p05",
+    "cat": 1,
+    "title": "Cashbook preparation automation",
+    "summary": "Reduced manual processing.",
+    "role": "Bestway · Employment project",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Cashbook preparation automation. Reduced manual processing.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P05"
+  },
+  {
+    "id": "bw-p06",
+    "cat": 1,
+    "title": "Depot discrepancy dashboard",
+    "summary": "Improved recurring variance visibility.",
+    "role": "Bestway · Employment project",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Depot discrepancy dashboard. Improved recurring variance visibility.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P06"
+  },
+  {
+    "id": "bw-p07",
+    "cat": 1,
+    "title": "High-risk depot identification",
+    "summary": "Prioritized exception investigation.",
+    "role": "Bestway · Employment project",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: High-risk depot identification. Prioritized exception investigation.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P07"
+  },
+  {
+    "id": "bw-p08",
+    "cat": 1,
+    "title": "Automated financial variance reporting",
+    "summary": "Reduced repetitive analysis.",
+    "role": "Bestway · Employment project",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Automated financial variance reporting. Reduced repetitive analysis.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P08"
+  },
+  {
+    "id": "bw-p09",
+    "cat": 1,
+    "title": "Receivables dashboard",
+    "summary": "Improved financial visibility.",
+    "role": "Bestway · Employment project",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Receivables dashboard. Improved financial visibility.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P09"
+  },
+  {
+    "id": "bw-p11",
+    "cat": 1,
+    "title": "Bank-charge reduction analysis",
+    "summary": "Supported direct-debit migration.",
+    "role": "Bestway · Employment project",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Bank-charge reduction analysis. Supported direct-debit migration.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P11"
+  },
+  {
+    "id": "bw-p12",
+    "cat": 1,
+    "title": "Cashbook-to-sales control reporting",
+    "summary": "Supported financial control processes.",
+    "role": "Bestway · Employment project",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Bestway experience.",
+      "Recorded scope: Cashbook-to-sales control reporting. Supported financial control processes.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "BW-P12"
+  },
+  {
+    "id": "fa-p07",
+    "cat": 0,
+    "title": "Google Sheets purchase-order system",
+    "summary": "Purchase-order tracking and workflows.",
+    "role": "Independent · Client/project experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Google Sheets purchase-order system. Purchase-order tracking and workflows.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P07"
+  },
+  {
+    "id": "fa-p10",
+    "cat": 0,
+    "title": "CRM implementation",
+    "summary": "Client requirements and managed delivery.",
+    "role": "Independent · Managed specialist delivery",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: CRM implementation. Client requirements and managed delivery.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P10"
+  },
+  {
+    "id": "fa-p14",
+    "cat": 0,
+    "title": "Property management dashboard",
+    "summary": "Property operational reporting.",
+    "role": "Independent · Client/project experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Property management dashboard. Property operational reporting.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P14"
+  },
+  {
+    "id": "fa-p15",
+    "cat": 0,
+    "title": "Statistical dashboards",
+    "summary": "Data visualization and analysis.",
+    "role": "Independent · Client/project experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Statistical dashboards. Data visualization and analysis.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P15"
+  },
+  {
+    "id": "fa-p16",
+    "cat": 0,
+    "title": "Roth calculator",
+    "summary": "Retirement-related financial calculations.",
+    "role": "Independent · Client/project experience",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Roth calculator. Retirement-related financial calculations.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P16"
+  },
+  {
+    "id": "fa-p17",
+    "cat": 0,
+    "title": "Skills matrix",
+    "summary": "Employee capability tracking.",
+    "role": "Independent · Client/project experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Skills matrix. Employee capability tracking.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P17"
+  },
+  {
+    "id": "fa-p18",
+    "cat": 0,
+    "title": "Antigua payroll solution",
+    "summary": "Payroll calculation and transformation.",
+    "role": "Independent · Client/project experience",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Antigua payroll solution. Payroll calculation and transformation.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P18"
+  },
+  {
+    "id": "fa-p19",
+    "cat": 0,
+    "title": "DOCX ledger import",
+    "summary": "Document-based accounting data extraction.",
+    "role": "Independent · Client/project experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: DOCX ledger import. Document-based accounting data extraction.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P19"
+  },
+  {
+    "id": "fa-p20",
+    "cat": 0,
+    "title": "Ordering workflow",
+    "summary": "Order processing and operational tracking.",
+    "role": "Independent · Client/project experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Ordering workflow. Order processing and operational tracking.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P20"
+  },
+  {
+    "id": "fa-p21",
+    "cat": 0,
+    "title": "BPM Traverse ERP work",
+    "summary": "ERP-related workflow experience.",
+    "role": "Independent · ERP workflow experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: BPM Traverse ERP work. ERP-related workflow experience.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P21"
+  },
+  {
+    "id": "fa-p22",
+    "cat": 0,
+    "title": "Automated reconciliation tools",
+    "summary": "Financial data matching.",
+    "role": "Independent · Client/project experience",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Automated reconciliation tools. Financial data matching.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P22"
+  },
+  {
+    "id": "fa-p23",
+    "cat": 0,
+    "title": "Financial planning models",
+    "summary": "Scenario-based financial analysis.",
+    "role": "Independent · Client/project experience",
+    "tools": "Financial operations · Process improvement",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Financial planning models. Scenario-based financial analysis.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P23"
+  },
+  {
+    "id": "fa-p24",
+    "cat": 0,
+    "title": "Custom CRM solutions",
+    "summary": "Customer and operational data management.",
+    "role": "Independent · Client/project experience",
+    "tools": "Workflow automation · Reporting",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of Independent experience.",
+      "Recorded scope: Custom CRM solutions. Customer and operational data management.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "FA-P24"
+  },
+  {
+    "id": "sw-p02",
+    "cat": 1,
+    "title": "Multi-source reconciliation pipeline",
+    "summary": "Multi-source reconciliation pipeline using SQL, Python.",
+    "role": "SWAPP · Employment project",
+    "tools": "SQL, Python",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Multi-source reconciliation pipeline. Multi-source reconciliation pipeline using SQL, Python.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P02"
+  },
+  {
+    "id": "sw-p03",
+    "cat": 1,
+    "title": "Redash API data extraction",
+    "summary": "Redash API data extraction using REST API.",
+    "role": "SWAPP · Employment project",
+    "tools": "REST API",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Redash API data extraction. Redash API data extraction using REST API.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P03"
+  },
+  {
+    "id": "sw-p04",
+    "cat": 1,
+    "title": "Redash-to-Google-Sheets integration",
+    "summary": "Redash-to-Google-Sheets integration using API, Sheets.",
+    "role": "SWAPP · Employment project",
+    "tools": "API, Sheets",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Redash-to-Google-Sheets integration. Redash-to-Google-Sheets integration using API, Sheets.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P04"
+  },
+  {
+    "id": "sw-p05",
+    "cat": 1,
+    "title": "OAuth-based integration workflow",
+    "summary": "OAuth-based integration workflow using OAuth, APIs.",
+    "role": "SWAPP · Employment project",
+    "tools": "OAuth, APIs",
+    "tags": [
+      1,
+      3
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: OAuth-based integration workflow. OAuth-based integration workflow using OAuth, APIs.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P05"
+  },
+  {
+    "id": "sw-p06",
+    "cat": 1,
+    "title": "Zoho Analytics financial data workflow",
+    "summary": "Zoho Analytics financial data workflow using Zoho, SQL.",
+    "role": "SWAPP · Employment project",
+    "tools": "Zoho, SQL",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Zoho Analytics financial data workflow. Zoho Analytics financial data workflow using Zoho, SQL.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P06"
+  },
+  {
+    "id": "sw-p08",
+    "cat": 1,
+    "title": "Weekly missing-invoice email reporting",
+    "summary": "Weekly missing-invoice email reporting using Python, Email.",
+    "role": "SWAPP · Employment project",
+    "tools": "Python, Email",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Weekly missing-invoice email reporting. Weekly missing-invoice email reporting using Python, Email.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P08"
+  },
+  {
+    "id": "sw-p09",
+    "cat": 1,
+    "title": "Handling-fee compliance checker",
+    "summary": "Handling-fee compliance checker using SQL.",
+    "role": "SWAPP · Employment project",
+    "tools": "SQL",
+    "tags": [
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Handling-fee compliance checker. Handling-fee compliance checker using SQL.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P09"
+  },
+  {
+    "id": "sw-p10",
+    "cat": 1,
+    "title": "Automated discrepancy notifications",
+    "summary": "Automated discrepancy notifications using Python, Email.",
+    "role": "SWAPP · Employment project",
+    "tools": "Python, Email",
+    "tags": [
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Automated discrepancy notifications. Automated discrepancy notifications using Python, Email.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P10"
+  },
+  {
+    "id": "sw-p11",
+    "cat": 1,
+    "title": "Rule-based variance attribution engine",
+    "summary": "Rule-based variance attribution engine using SQL.",
+    "role": "SWAPP · Employment project",
+    "tools": "SQL",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Rule-based variance attribution engine. Rule-based variance attribution engine using SQL.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P11"
+  },
+  {
+    "id": "sw-p12",
+    "cat": 1,
+    "title": "Reusable Redash reconciliation models",
+    "summary": "Reusable Redash reconciliation models using PostgreSQL, Redash.",
+    "role": "SWAPP · Employment project",
+    "tools": "PostgreSQL, Redash",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Reusable Redash reconciliation models. Reusable Redash reconciliation models using PostgreSQL, Redash.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P12"
+  },
+  {
+    "id": "sw-p13",
+    "cat": 1,
+    "title": "GRNI reconciliation workflow",
+    "summary": "GRNI reconciliation workflow using Financial data, SQL.",
+    "role": "SWAPP · Employment project",
+    "tools": "Financial data, SQL",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: GRNI reconciliation workflow. GRNI reconciliation workflow using Financial data, SQL.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P13"
+  },
+  {
+    "id": "sw-p15",
+    "cat": 1,
+    "title": "Marketplace supplier reconciliation",
+    "summary": "Marketplace supplier reconciliation using SQL, Reconciliation.",
+    "role": "SWAPP · Employment project",
+    "tools": "SQL, Reconciliation",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Marketplace supplier reconciliation. Marketplace supplier reconciliation using SQL, Reconciliation.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P15"
+  },
+  {
+    "id": "sw-p16",
+    "cat": 1,
+    "title": "Leased-supplier reconciliation",
+    "summary": "Leased-supplier reconciliation using SQL, Reconciliation.",
+    "role": "SWAPP · Employment project",
+    "tools": "SQL, Reconciliation",
+    "tags": [
+      0,
+      1
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Leased-supplier reconciliation. Leased-supplier reconciliation using SQL, Reconciliation.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P16"
+  },
+  {
+    "id": "sw-p17",
+    "cat": 1,
+    "title": "Supplier credit-note opportunity identification",
+    "summary": "Supplier credit-note opportunity identification using Financial analysis.",
+    "role": "SWAPP · Employment project",
+    "tools": "Financial analysis",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Supplier credit-note opportunity identification. Supplier credit-note opportunity identification using Financial analysis.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P17"
+  },
+  {
+    "id": "sw-p18",
+    "cat": 1,
+    "title": "Saudi market pricing and competitor benchmarking",
+    "summary": "Saudi market pricing and competitor benchmarking using Commercial analytics.",
+    "role": "SWAPP · Employment project",
+    "tools": "Commercial analytics",
+    "tags": [
+      0,
+      1,
+      4
+    ],
+    "body": [
+      "Career Studio documents this project as part of SWAPP experience.",
+      "Recorded scope: Saudi market pricing and competitor benchmarking. Saudi market pricing and competitor benchmarking using Commercial analytics.",
+      "Listed in the career project catalogue. Detailed client data and implementation evidence are not included in this public showcase."
+    ],
+    "pics": [],
+    "code": "SW-P18"
+  },
+  {
+    "id": "finance-sql-copilot",
+    "cat": 3,
+    "title": "Finance SQL Copilot",
+    "summary": "A finance-focused query assistant concept for guided exploration of reporting data.",
+    "role": "Independent · Technical prototype",
+    "tools": "SQL · AI · Financial analytics",
+    "tags": [
+      2,
+      3,
+      4
+    ],
+    "body": [
+      "The objective is to help analysts explore finance data without repeatedly writing common reporting queries.",
+      "A prototype design for assisted SQL generation, controlled read-only data access and human validation of business logic.",
+      "Prototype / technical exploration; not claimed as a production deployment."
+    ],
+    "pics": [],
+    "code": "TP-04"
+  },
+  {
+    "id": "finance-agent-demos",
+    "cat": 3,
+    "title": "Finance automation agent demonstrations",
+    "summary": "Guided finance demos for invoice extraction, reconciliation and variance analysis.",
+    "role": "Independent · Interactive demonstration",
+    "tools": "AI · Financial controls · Browser applications",
+    "tags": [
+      2,
+      0,
+      1
+    ],
+    "body": [
+      "Showcase common finance workflows using safe sample data.",
+      "Demonstrations include invoice extraction, transaction matching and variance review, with human review of output.",
+      "Working public demonstration; use synthetic data only."
+    ],
+    "pics": [],
+    "code": "TP-06"
+  },
+  {
+    "id": "finnovative-portfolio",
+    "cat": 3,
+    "title": "Finnovative portfolio website",
+    "summary": "Public portfolio and finance automation showcase.",
+    "role": "Independent · Published website",
+    "tools": "HTML · JavaScript · UI · Finance demos",
+    "tags": [
+      3,
+      1
+    ],
+    "body": [
+      "A portfolio for showcasing finance automation services, case studies and interactive tools.",
+      "Built the public-facing portfolio with separate project and application pages.",
+      "Published showcase with public demonstration data."
+    ],
+    "pics": [],
+    "code": "TP-07"
+  },
+  {
+    "id": "private-publishing",
+    "cat": 3,
+    "title": "Private literary publishing platform",
+    "summary": "A personal publishing platform with archive and multilingual presentation.",
+    "role": "Independent · Personal project",
+    "tools": "Web development · Content management",
+    "tags": [
+      3
+    ],
+    "body": [
+      "A personal platform for organizing creative writing.",
+      "Built a multilingual browsing experience with a separate content management workflow.",
+      "The project is described anonymously to preserve the author’s separate public identity."
+    ],
+    "pics": [],
+    "code": "TP-08"
+  },
+  {
+    "id": "ai-content-studio",
+    "cat": 3,
+    "title": "AI Content Studio",
+    "summary": "A workflow concept for AI-assisted content production.",
+    "role": "Independent · Prototype / concept",
+    "tools": "AI · Workflow automation",
+    "tags": [
+      2,
+      1,
+      3
+    ],
+    "body": [
+      "Explored a structured approach to content production.",
+      "Concept organizes topics, scripts, production and review into a coordinated workflow.",
+      "Prototype / concept; production deployment is not claimed."
+    ],
+    "pics": [],
+    "code": "TP-09"
+  },
+  {
+    "id": "tokenguard",
+    "cat": 3,
+    "title": "Finnovative TokenGuard",
+    "summary": "An AI usage and quota management project.",
+    "role": "Independent · Technical project",
+    "tools": "AI · Usage controls · Software",
+    "tags": [
+      2,
+      3
+    ],
+    "body": [
+      "AI-assisted applications need clear usage and cost boundaries.",
+      "The project explores monitoring and guarding model request budgets.",
+      "Technical project; public production usage is not asserted."
+    ],
+    "pics": [],
+    "code": "TP-10"
+  },
+  {
+    "id": "lead-outreach",
+    "cat": 3,
+    "title": "Finnovative lead-generation and outreach system",
+    "summary": "A lead discovery and outreach workflow.",
+    "role": "Independent · Workflow prototype",
+    "tools": "Automation · CRM · Outreach",
+    "tags": [
+      1,
+      2,
+      3
+    ],
+    "body": [
+      "Business development requires consistent lead sourcing and follow-up.",
+      "The project organizes lead research, contact preparation and outbound workflow.",
+      "Workflow prototype; delivery and conversion outcomes are not claimed."
+    ],
+    "pics": [],
+    "code": "TP-11"
+  },
+  {
+    "id": "homefinder-routing",
+    "cat": 0,
+    "title": "Property portal WhatsApp lead routing",
+    "summary": "Centralized property inquiry routing to an assigned agent.",
+    "role": "Client · Requirements / solution design",
+    "tools": "WhatsApp · Laravel · Webhooks · CRM",
+    "tags": [
+      3,
+      1
+    ],
+    "body": [
+      "Property inquiries need to reach the assigned agent while retaining a central inbox and inquiry record.",
+      "Designed a workflow routing a website inquiry to a shared WhatsApp inbox, acknowledging the customer and notifying the agent with listing context; separate automation number and central inquiry logging were identified.",
+      "Solution design / requirements; live deployment and client records are not published."
+    ],
+    "pics": [],
+    "code": "TP-12"
+  },
+  {
+    "id": "appointment-feasibility",
+    "cat": 3,
+    "title": "Browser automation feasibility assessment",
+    "summary": "Technical assessment of appointment-workflow feasibility and service protections.",
+    "role": "Independent · Feasibility assessment",
+    "tools": "Browser automation · Requirements analysis",
+    "tags": [
+      3,
+      1
+    ],
+    "body": [
+      "Assessed a proposed appointment automation workflow and operational constraints.",
+      "Reviewed implementation requirements and the limits imposed by service access and security protections.",
+      "Feasibility assessment only; the project was not taken forward as a delivered application."
+    ],
+    "pics": [],
+    "code": "TP-13"
+  }
+]

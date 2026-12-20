@@ -1,0 +1,4 @@
+set -e
+node make.cjs
+node_modules/.bin/esbuild main.js --bundle --minify --outfile=../dist/app.js --legal-comments=inline
+cat magic-license node_modules/{motion,three,lucide}/LICENSE* node_modules/@fontsource-variable/manrope/LICENSE* node_modules/@fontsource/ibm-plex-mono/LICENSE* > ../dist/NOTICE.txt
