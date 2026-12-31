@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Route Ledger | Qasim Raza Awan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f5;color:#162c39;font:15px system-ui}main,header>div{max-width:1160px;margin:auto;padding:24px}header{background:#112c37;color:white;border-bottom:4px solid #48d8ba}header b{letter-spacing:2px}header span{float:right;color:#abdbd6}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1.4px;margin:8px 0}p{color:#506574;line-height:1.55}section,article,dialog{background:white;border:1px solid #dbe3e5;border-radius:14px;padding:20px}section{margin:16px 0;overflow:auto}#cards,#branches,#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}strong{display:block;font-size:28px;letter-spacing:-1px;margin-top:6px}article:last-child{background:#104f50;color:white}button,input,select{font:inherit;border:1px solid #cedadd;background:white;color:inherit;border-radius:8px;padding:10px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,tr:hover{background:#e5f6f1}.primary{background:#10675f;color:white}.primary:hover{background:#134f50}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:12px 10px;border-bottom:1px solid #e6edef}th,small{font-size:12px;letter-spacing:.5px}th{color:#516571}td button{border:0;padding:0;color:#006e68;background:none}em{font-style:normal;color:#a64419}i{display:block;height:7px;border-radius:8px;background:#e1ecee;margin:10px 0}i u{display:block;height:100%;border-radius:8px;background:#1b9d8e}dialog{width:min(690px,95vw);color:inherit}dialog::backdrop{background:#09243399}label input{width:100%;margin-top:5px}footer{margin:20px 0;color:#506574}@media print{body{background:white}header,main,dialog button{display:none}dialog[open]{position:static;width:100%;max-height:none;border:0}dialog::backdrop{background:white}}
+</style><header><div><a href="route-ledger.html" style="color:inherit;text-decoration:none"><b>← ROUTE LEDGER</b></a><span>Qasim Raza Awan</span></div></header><main>
+<small>OPERATIONS &nbsp; / &nbsp; DEC 1–14, 2026 &nbsp; / &nbsp; SYNTHETIC DEMO</small>
+<h1>Driver performance & incentives</h1>
+<p>Review branch results, open a driver’s scorecard and approve individual bonuses. Changes last until you reload.</p>
+<section id=branches></section>
+<nav><select id=site aria-label="Branch"><option>All branches</option></select><select id=statusFilter aria-label="Status"><option>All statuses</option><option>Hold</option><option>Pending</option><option>Approved</option><option>Ineligible</option></select><input id=query placeholder="Find driver or ID" aria-label="Search drivers"><button onclick="edit()">Edit policy</button><button class=primary onclick="downloadCSV()">Export approved CSV</button></nav>
+<div id=cards></div>
+<section><small id=hint></small><table><thead><tr><th>Driver</th><th>Branch</th><th>Score ↓</th><th>Standing</th><th>Proposed</th><th>Review</th></tr></thead><tbody id=rows></tbody></table></section>
+<footer>Illustrative rates only. No live integrations or payroll submissions. Export includes approved drivers in the current view.</footer></main>
+<dialog id=modal></dialog><script>
+const sites=['Bakersfield','Phoenix','Santa Rosa'], metrics=['Revenue','Attendance','Customer','Claims','Safety','Conduct'], labels=[...metrics.map(m=>m+' weight'), 'Revenue target ($)','Points lost per claim','Exemplary minimum','Standard minimum','Coaching minimum','Exemplary bonus %','Standard bonus %','Tenure minimum (months)','Tenure add-on %','Safety floor'],defaults=[25,15,20,10,20,10,9000,30,90,80,70,6,3,24,1,75];
+const headers=[['ID','Name','Branch','Months','Hourly USD'],['ID','Name','Jobs','Revenue','Rating / 5','Claims'],['ID','Scheduled','Present','Hours','Safety','Conduct']];
+function sample(){
+let s=118,r=n=>(s=s*16807%2147483647)%n,a=[[],[],[]];
+for(let i=0;i<100;i++){
+let id='D'+(1001+i),name='Alex Maya Sam Theo Jade Noah Luca Zoe Aria Ben'.split(' ')[i%10]+' '+'Chen Diaz Patel Grant Reed Lopez Adams Kim Ali Cruz'.split(' ')[Math.floor(i/10)],j=7+r(12);
+a[0].push([id,name,sites[i%3],1+r(80),20+r(14)]);
+a[1].push([id,name,j,j*(480+r(380)),(38+r(13))/10,r(5)==0?1+r(2):0]);
+a[2].push([id,10,8+r(3),64+r(17),70+r(31),75+r(26)])}
+a[1][3][1]='Sam King';a[1].push(a[1][7].slice());a[2][12][4]='';a[1][22][2]=0;a[2].splice(31,1);return a}
+function calc(a,w){
+const valid=x=>Number.isFinite(x)&&x>=0;
+if(w.length!==16||!w.every(valid)||Math.abs(w.slice(0,6).reduce((x,y)=>x+y)-100)>1e-7||!w[6]||!(100>=w[8]&&w[8]>w[9]&&w[9]>w[10])||[11,12,14,15].some(i=>w[i]>100)||w[11]+w[14]>100||w[12]+w[14]>100)throw Error('Check weights (100 total), positive target, descending bands and percentage limits.');
+let out=a[0].map(([id,name,site,months,wage])=>{
+let d={id,name,site,months,wage,amount:0,score:null,band:'Hold',issue:'',parts:[]},hold=t=>({...d,issue:t});
+let matches=a.map(rows=>rows.filter(x=>x[0]===id));
+if(!id||!name||!sites.includes(site)||matches.some(x=>!x.length))return hold('Missing record');
+if(matches.some(x=>x.length>1))return hold('Duplicate ID');
+let [,n,j,rev,rating,claims]=matches[1][0],[,days,present,hours,safety,conduct]=matches[2][0];
+if(n!==name)return hold('Name mismatch');
+if(![months,wage,j,rev,rating,claims,days,present,hours,safety,conduct].every(valid)||![months,j,claims,days,present].every(Number.isInteger)||!days||!hours||!wage||present>days||rating>5||safety>100||conduct>100)return hold('Check inputs');
+if(!j)return hold('Zero jobs');
+let parts=[Math.min(100,100*rev/w[6]),100*present/days,rating*20,Math.max(0,100-claims*w[7]),safety,conduct],score=+parts.reduce((t,p,i)=>t+p*w[i]/100,0).toFixed(2),b=score>=w[8]?0:score>=w[9]?1:score>=w[10]?2:3,rate=b<2&&safety>=w[15]?w[11+b]+(months>=w[13]?w[14]:0):0;
+return {...d,parts,score,band:['Exemplary','Standard','Coaching','Disciplinary review'][b],rate,hours,j,rev,claims,amount:+(hours*wage*rate/100).toFixed(2),reason:safety<w[15]?'Below safety floor':b>1?'Below bonus band':'Eligible'}});
+for(let rows of a.slice(1))for(let [id] of rows)if(!a[0].some(x=>x[0]===id))out.push({id,name:'Unknown ID',site:'Unassigned',amount:0,score:null,band:'Hold',issue:'Unmatched ID',parts:[]});
+return out}
+const el=id=>document.getElementById(id),usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'}),approve=new Set(),m=el('modal'),sum=a=>a.reduce((t,d)=>t+d.amount,0),bar=n=>'<i><u style="width:'+n+'%"></u></i>';
+let w=defaults.slice(),data=calc(sample(),w),view=[];
+sites.forEach(s=>el('site').add(new Option(s)));
+function status(d){return d.issue?'Hold':!d.amount?'Ineligible':approve.has(d.id)?'Approved':'Pending'}
+function draw(){
+el('branches').innerHTML=sites.map(s=>{let a=data.filter(d=>d.site===s),b=a.filter(d=>!d.issue),avg=b.reduce((t,d)=>t+d.score,0)/b.length;return '<div><b>'+s+' · '+avg.toFixed(1)+'</b>'+bar(avg)+'<small>'+a.length+' drivers · '+(a.length-b.length)+' held · '+usd(sum(a))+'</small></div>'}).join('');
+view=data.filter(d=>(!el('site').selectedIndex||d.site===el('site').value)&&(!el('statusFilter').selectedIndex||status(d)===el('statusFilter').value)&&(d.name+d.id).toLowerCase().includes(el('query').value.toLowerCase())).sort((a,b)=>(b.score??-1)-(a.score??-1));
+el('cards').innerHTML=[['Drivers in view',view.length],['Data holds',view.filter(d=>d.issue).length],['Proposed',usd(sum(view))],['Approved',usd(sum(view.filter(d=>approve.has(d.id))))]].map(([t,v])=>'<article>'+t+'<strong>'+v+'</strong></article>').join('');
+el('hint').textContent=view.length?'SELECT A NAME TO REVIEW OR PRINT':'No matching drivers. Change your filters.';
+el('rows').innerHTML=view.map((d,i)=>`<tr><td><button onclick="detail(${i})">${d.name}</button> <small>${d.id}</small></td><td>${d.site}</td><td>${d.score??'—'}</td><td>${d.issue?'<em>'+d.issue+'</em>':d.band}</td><td>${usd(d.amount)}</td><td>${status(d)}</td></tr>`).join('')}
+function detail(i){let d=view[i];m.innerHTML=`<small>DRIVER SCORECARD · DEC 1–14, 2026 · DEMO</small><h2>${d.name} · ${d.id}</h2>${d.site} · ${d.months} months · ${d.band} · ${d.score??'Unscored'}<p>${d.issue?d.issue+'. Verify the source record before recalculating.':d.j+' jobs · '+usd(d.rev)+' revenue · '+d.claims+' claims'}</p>`+d.parts.map((v,k)=>metrics[k]+' ('+w[k]+'%) · '+v.toFixed(1)+bar(v)).join('')+(d.issue?'':d.hours+' hours × '+usd(d.wage)+' × '+d.rate+'% · '+d.reason)+'<strong>'+usd(d.amount)+'</strong><p>'+status(d)+'</p><nav>'+(d.amount?`<button class=primary onclick="toggle(${i})">${approve.has(d.id)?'Revoke':'Approve'} bonus</button>`:'')+'<button onclick="window.print()">Print</button><button onclick="m.close()">Close</button></nav>';m.showModal()}
+function toggle(i){let id=view[i].id;if(approve.has(id))approve.delete(id);else approve.add(id);m.close();draw()}
+function edit(){m.innerHTML='<h2>Incentive policy</h2><p>Weights must total 100. Only the top two bands qualify. Safety below the floor blocks bonuses. Applying changes clears approvals.</p><div id=fields>'+labels.map((l,i)=>'<label>'+l+'<input type=number min=0 step=any value="'+w[i]+'"></label>').join('')+'</div><nav><button class=primary onclick="applyPolicy()">Apply policy</button><button onclick="m.close()">Cancel</button></nav>';m.showModal()}
+function applyPolicy(){let v=[...m.querySelectorAll('input')].map(x=>x.valueAsNumber);try{data=calc(sample(),v);w=v;approve.clear();draw();m.close()}catch(e){alert(e.message)}}
+function downloadCSV(){let a=view.filter(d=>status(d)==='Approved');if(!a.length)return alert('No approved bonuses in this view.');let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([['Period,ID,Driver,Branch,Score,Bonus USD',...a.map(d=>['2026-12-01 to 2026-12-14',d.id,d.name,d.site,d.score,d.amount.toFixed(2)].join(','))].join('\r\n')]));link.download='Demo-Approved.csv';link.click()}
+for(let id of ['site','statusFilter','query'])el(id).oninput=draw;draw()
+</script></html>

@@ -406,5 +406,11 @@
     "title": "Browser automation feasibility assessment",
     "case": "appointment-feasibility",
     "status": "Feasibility assessment"
+  },
+  {
+    "code": "TP-14",
+    "title": "Route Ledger: Driver Scorecards & Incentives",
+    "case": "route-ledger",
+    "status": "Independent demonstration with synthetic data"
   }
 ]
